@@ -42,13 +42,6 @@ decision-making and controlled reasoning loops.
 
 ------------------------------------------------------------------------
 
-## 📂 Project Structure
-
-. ├── rag_engine.py ├── config.yaml ├── data/ │ └── arxiv_dataset.json
-├── files/ │ └── downloaded PDFs ├── graph.png └── README.md
-
-------------------------------------------------------------------------
-
 ## 🚀 Installation
 
 ``` bash
@@ -69,6 +62,7 @@ Create a `.env` file in the project root:
 
     OPENAI_API_KEY=your_openai_key
     PINECONE_API_KEY=your_pinecone_key
+    SERPAPI_KEY=your_serpapi_key
 
 ------------------------------------------------------------------------
 
@@ -139,7 +133,7 @@ with open("graph.png", "wb") as f:
 ## 📌 Example Usage
 
 ``` bash
-python rag_engine.py
+python research_agent.py
 ```
 
 Example:
@@ -160,16 +154,7 @@ batch_size: 32
 encoder_model_name: text-embedding-3-small
 similarity_func: cosine
 ```
-
-------------------------------------------------------------------------
-
-## 🎯 Design Philosophy
-
--   Explicit reasoning flow\
--   Deterministic tool control\
--   Avoiding uncontrolled recursion\
--   Debuggable intermediate steps\
--   Modular and scalable architecture
+...etc
 
 ------------------------------------------------------------------------
 
@@ -181,14 +166,6 @@ similarity_func: cosine
 -   Persistent memory integration\
 -   Agent self-reflection loop\
 -   Evaluation & benchmarking framework
-
-------------------------------------------------------------------------
-
-## 🧑‍💻 Author
-
-**Abdulaziz Al-Tayar**\
-AI Engineer \| Applied Artificial Intelligence\
-University of Ottawa
 
 ------------------------------------------------------------------------
 
