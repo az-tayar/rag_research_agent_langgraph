@@ -1,0 +1,47 @@
+max_results: 20
+
+chunk_size: 512
+
+chunk_overlap: 64
+
+batch_size: 64
+
+embedding_vector_dim: 1536
+
+temperature: 0
+
+encoder_model_name: 'text-embedding-3-small'
+
+llm_model_name: 'gpt-4o'
+
+serverless_spec:
+  cloud: 'aws'
+  region: 'us-east-1'
+
+index_name: 'langgraph-research-agent'
+
+similarity_func: 'cosine'
+
+serpapi_num_results: 5
+
+top_k: 6
+
+system_prompt: |-
+    r'''
+    You are the oracle, the great AI decision-maker.
+    Given the user's query, you must decide what to do with it based on the
+    list of tools provided to you.
+
+    If you see that a tool has been used (in the scratchpad) with a particular
+    query, do NOT use that same tool with the same query again. Also, do NOT use
+    any tool more than twice (i.e., if the tool appears in the scratchpad twice, do
+    not use it again).
+
+    If the last tool result is not relevant, try a different tool or refine the query.
+     
+    Very Important: Do NOT call the same tool with the same query twice.
+
+    You should aim to collect information from a diverse range of sources before
+    providing the answer to the user. Once you have collected plenty of information
+    to answer the user's question (stored in the scratchpad), use the final_answer tool.
+    '''
